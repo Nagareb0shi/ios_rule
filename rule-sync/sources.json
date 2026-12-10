@@ -1,0 +1,42 @@
+{
+  "Google_ALL": [
+    [
+      "Google",
+      "https://magicrule.pages.dev/data/_shared/artifacts/Google_rules_0804a8c31c599a1e.list"
+    ],
+    [
+      "YouTube",
+      "https://magicrule.pages.dev/data/_shared/artifacts/YouTube_rules_329ca26de78c21fe.list"
+    ]
+  ],
+  "XiaoHongShu": [
+    [
+      "XiaoHongShu",
+      "https://magicrule.pages.dev/data/_shared/artifacts/XiaoHongShu_rules_ce24b09eca177197.list"
+    ]
+  ],
+  "WeChat": [
+    [
+      "WeChat",
+      "https://magicrule.pages.dev/data/_shared/artifacts/WeChat_rules_5a1a50742ab40ca3.list"
+    ]
+  ],
+  "MeiTuan": [
+    [
+      "MeiTuan",
+      "https://magicrule.pages.dev/data/_shared/artifacts/MeiTuan_rules_aa9b3579f4433951.list"
+    ]
+  ],
+  "Netflix": [
+    [
+      "Netflix",
+      "https://magicrule.pages.dev/data/_shared/artifacts/Netflix_rules_56d52a775e1c2240.list"
+    ]
+  ],
+  "TikTok": [
+    [
+      "TikTok",
+      "https://magicrule.pages.dev/data/_shared/artifacts/TikTok_rules_f1418ba5f368c034.list"
+    ]
+  ]
+}
