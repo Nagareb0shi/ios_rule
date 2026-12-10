@@ -1,12 +1,6 @@
 name: Publish Shadowrocket rules
 on:
   workflow_dispatch:
-  schedule:
-    # Mondays at 09:17 China time; avoid :00 congestion.
-    - cron: '17 1 * * 1'
-  push:
-    branches: [main]
-    paths: ['.github/workflows/publish-rules.yml']
 permissions:
   contents: read
 concurrency:
