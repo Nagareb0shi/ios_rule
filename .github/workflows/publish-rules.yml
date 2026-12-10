@@ -1,0 +1,49 @@
+name: Publish Shadowrocket rules
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays at 09:17 China time; avoid :00 congestion.
+    - cron: '17 1 * * 1'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-rules.yml']
+permissions:
+  contents: read
+concurrency:
+  group: shadowrocket-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate and publish only to release
+        shell: bash
+        run: |
+          set -euo pipefail
+          workdir="$(mktemp -d)"
+          out="$workdir/release"
+          git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+          if git show-ref --verify --quiet refs/remotes/origin/release; then
+            git worktree add --detach "$out" refs/remotes/origin/release
+          else
+            git worktree add --detach "$out" HEAD
+            git -C "$out" switch --orphan release
+          fi
+          python3 rule-sync/sync.py --inventory rule-sync/sources.json --output "$out" | tee "$workdir/report"
+          git -C "$out" add -- .
+          if git -C "$out" diff --cached --quiet; then
+            cat "$workdir/report" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git -C "$out" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update Shadowrocket rule lists'
+          if ! git -C "$out" push origin HEAD:refs/heads/release; then
+            echo 'Push failed or release changed concurrently. Existing release was not forcibly overwritten.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cat "$workdir/report" >> "$GITHUB_STEP_SUMMARY"
+          printf '\nCommit: %s/%s/commit/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$(git -C "$out" rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
