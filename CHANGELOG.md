@@ -8,3 +8,7 @@
 - `MeiTuan.list`: +19 / -0, total 19
 - `Netflix.list`: +1620 / -0, total 1620
 - `TikTok.list`: +67 / -0, total 67
+
+## 2026-12-10 06:43 UTC
+
+- `Telegram.list`: +67 / -0, total 67
